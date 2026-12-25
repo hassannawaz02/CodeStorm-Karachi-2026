@@ -24,10 +24,10 @@ export async function GET() {
       sql`SELECT COUNT(*)::int as c FROM matches`,
     ]);
 
-    let organizations = [{ c: 0 }];
-    let beneficiaries = [{ c: 0 }];
-    try { organizations = await sql`SELECT COUNT(*)::int as c FROM organization_profiles`; } catch {}
-    try { beneficiaries = await sql`SELECT COUNT(*)::int as c FROM beneficiaries`; } catch {}
+    let organizations: any[] = [{ c: 0 }];
+    let beneficiaries: any[] = [{ c: 0 }];
+    try { organizations = await sql`SELECT COUNT(*)::int as c FROM organization_profiles` as any[]; } catch {}
+    try { beneficiaries = await sql`SELECT COUNT(*)::int as c FROM beneficiaries` as any[]; } catch {}
 
     return NextResponse.json({
       stats: {
