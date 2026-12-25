@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* KhimatLink Color Palette */
+:root {
+  color-scheme: light;
+  --primary: #1e40af;        /* Royal Blue */
+  --primary-hover: #2563eb;
+  --navy: #1e293b;           /* Dark Navy */
+  --slate: #0f172a;          /* Slate 900 */
+  --slate-50: #f1f5f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --success: #059669;
+  --warning: #d97706;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+::selection { background: #c7f9df; color: #14532d; }
+
+/* Custom transitions */
+.transition-default { transition-property: color, background-color, border-color, opacity, transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 200ms; }
