@@ -70,7 +70,7 @@ export function getDb() {
 }
 
 // In-Memory Fallback Store (when DATABASE_URL is not set)
-const memoryStore = {
+const memoryStore: { users: User[]; donations: Donation[]; needs: Need[]; matches: Match[] } = {
   users: [
     {
       id: "usr_donor_1",
@@ -587,14 +587,14 @@ export async function dbGetOrganizationProfiles(): Promise<any[]> {
 export async function dbCreateOrganizationProfile(userId: string, data: { name: string; description?: string; contactInfo?: object }): Promise<any> {
   const sql = getDb();
   if (!sql) {
-    return { id: `op_${Date.now()}`, name: data.name, ...data, createdAt: new Date().toISOString() };
+    return { id: `op_${Date.now()}`, ...data, createdAt: new Date().toISOString() };
   }
   const id = `op_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
   await sql`
     INSERT INTO organization_profiles (id, user_id, name, description, contact_info)
     VALUES (${id}, ${userId}, ${data.name}, ${data.description || null}, ${JSON.stringify(data.contactInfo || {})})
   `;
-  return { id, name: data.name, ...data };
+  return { id, ...data };
 }
 
 // Volunteer Opportunities
