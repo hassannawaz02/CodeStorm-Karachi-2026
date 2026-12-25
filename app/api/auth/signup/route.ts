@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       role: role as UserRole,
       city: (city || "Karachi").trim(),
       area: (area || "General").trim(),
-      phone: phone ? String(phone).trim() : undefined,
+      phone: phone ? String(phone).trim() : "",
     });
 
     const token = createSessionToken(newUser);
